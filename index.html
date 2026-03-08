@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bun World – Fresh Bakery Delights in Malleshwaram, Bengaluru</title>
+<meta name="description" content="Bun World is a popular vegetarian bakery in Malleshwaram, Bengaluru. Fresh cakes, buns, pastries, sandwiches daily. 4.2★ Google Rating. 3500+ Reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* ══════════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════════ */
+:root{
+  --cream:#fdf6ed;--beige:#f5e6d3;
+  --choco:#2c1508;--choco-mid:#6b3319;--choco-warm:#c47c3c;
+  --pink:#e8a0b4;--pink-pale:#fdeef4;--gold:#d4a853;
+  --green-wa:#25d366;
+  --text:#2c1508;--text-soft:#7a4c30;
+  --shadow:rgba(44,21,8,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;cursor:none;}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;width:12px;height:12px;background:var(--choco-warm);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;mix-blend-mode:multiply;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--choco-warm);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;opacity:.6;}
+
+/* ══════════════════════════════════════════
+   LOADER
+══════════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--choco);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+
+/* Oven window */
+.loader-oven{
+  width:160px;height:160px;
+  background:radial-gradient(circle at 50% 60%, #1a0b03 0%, #3d1f0f 60%, #2c1508 100%);
+  border-radius:24px;
+  border:3px solid var(--choco-warm);
+  box-shadow:0 0 0 6px rgba(196,124,60,.15), 0 30px 80px rgba(0,0,0,.5), inset 0 0 40px rgba(255,140,50,.08);
+  position:relative;overflow:hidden;
+  margin-bottom:2.5rem;
+}
+/* Oven glow pulse */
+.loader-oven::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 80%, rgba(255,120,30,.2) 0%, transparent 70%);
+  animation:ovenGlow 2s ease-in-out infinite;
+}
+/* Oven rack */
+.loader-oven::after{
+  content:'';
+  position:absolute;bottom:22px;left:10px;right:10px;height:2px;
+  background:repeating-linear-gradient(90deg, var(--choco-warm) 0, var(--choco-warm) 6px, transparent 6px, transparent 14px);
+  border-radius:2px;opacity:.6;
+}
+/* Rising cake inside oven */
+.loader-cake{
+  position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);
+  width:90px;
+  animation:cakeRise 2.6s cubic-bezier(.34,1.1,.64,1) forwards;
+  animation-delay:.3s;
+}
+.cake-base{width:90px;height:22px;background:var(--choco-warm);border-radius:6px 6px 4px 4px;}
+.cake-mid{width:72px;height:18px;background:var(--pink);border-radius:5px 5px 3px 3px;margin:0 auto;margin-top:2px;}
+.cake-top{width:54px;height:14px;background:var(--gold);border-radius:5px 5px 3px 3px;margin:0 auto;margin-top:2px;}
+.cake-frost{
+  width:92px;height:10px;
+  background:white;
+  border-radius:50px;
+  margin-top:-4px;margin-left:-1px;
+  position:relative;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));
+}
+.cake-frost::before{
+  content:'';position:absolute;
+  top:-4px;left:0;right:0;
+  height:8px;
+  background:white;
+  border-radius:4px 4px 0 0;
+  clip-path:polygon(0% 100%, 5% 0%, 10% 100%, 15% 0%, 20% 100%, 25% 0%, 30% 100%, 35% 0%, 40% 100%, 45% 0%, 50% 100%, 55% 0%, 60% 100%, 65% 0%, 70% 100%, 75% 0%, 80% 100%, 85% 0%, 90% 100%, 95% 0%, 100% 100%);
+}
+/* Candles */
+.cake-candles{display:flex;justify-content:center;gap:10px;margin-top:2px;}
+.candle{width:4px;border-radius:2px;position:relative;}
+.candle-body{width:4px;height:14px;border-radius:2px;background:var(--pink);}
+.candle-flame{
+  width:6px;height:8px;
+  background:radial-gradient(ellipse at 50% 80%, #fff176 0%, #ffb300 60%, rgba(255,87,34,.3) 100%);
+  border-radius:50% 50% 40% 40%;
+  margin-left:-1px;margin-top:-1px;
+  animation:flicker 0.4s ease-in-out infinite alternate;
+  filter:blur(.5px);
+}
+.candle:nth-child(2) .candle-flame{animation-delay:.1s;}
+.candle:nth-child(3) .candle-flame{animation-delay:.25s;}
+
+/* Steam wisps */
+.loader-steam{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;opacity:0;animation:steamFadeIn .5s ease forwards;animation-delay:2.5s;}
+.wsp{width:3px;border-radius:3px;background:linear-gradient(to top,rgba(255,255,255,.6),transparent);filter:blur(2px);}
+.wsp1{height:20px;animation:wisp 1.8s ease-in-out infinite;}
+.wsp2{height:28px;animation:wisp 2.2s .3s ease-in-out infinite;}
+.wsp3{height:18px;animation:wisp 1.6s .6s ease-in-out infinite;}
+
+/* Loader text */
+.loader-brand{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:900;
+  color:var(--cream);letter-spacing:-1px;
+  margin-bottom:.4rem;
+}
+.loader-brand span{color:var(--choco-warm);}
+.loader-tagline{
+  font-size:.75rem;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;
+  color:rgba(245,230,211,.4);
+  margin-bottom:2.2rem;
+}
+
+/* Progress bar */
+.loader-bar-wrap{
+  width:200px;height:3px;
+  background:rgba(255,255,255,.1);
+  border-radius:3px;overflow:hidden;
+  margin-bottom:1rem;
+}
+.loader-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg, var(--choco-warm), var(--gold), var(--pink));
+  border-radius:3px;
+  animation:barFill 2.2s cubic-bezier(.4,0,.2,1) forwards;
+  animation-delay:.2s;
+}
+.loader-status{
+  font-size:.72rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(245,230,211,.4);
+  animation:statusCycle 2.4s steps(1) infinite;
+}
+
+/* Floating crumbs */
+.loader-crumbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.crumb{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(196,124,60,.25);
+  animation:crumbFloat var(--cd) var(--cdl) ease-in-out infinite;
+}
+
+/* Loader keyframes */
+@keyframes ovenGlow{0%,100%{opacity:.6;}50%{opacity:1;}}
+@keyframes cakeRise{0%{bottom:-60px;opacity:0;}40%{opacity:1;}100%{bottom:28px;opacity:1;}}
+@keyframes flicker{from{transform:scaleX(1) scaleY(1) rotate(-3deg);}to{transform:scaleX(.85) scaleY(1.1) rotate(3deg);}}
+@keyframes wisp{0%,100%{transform:translateY(0) scaleX(1);opacity:.6;}50%{transform:translateY(-12px) scaleX(1.4);opacity:.2;}}
+@keyframes steamFadeIn{to{opacity:1;}}
+@keyframes barFill{0%{width:0%;}30%{width:35%;}60%{width:68%;}80%{width:85%;}100%{width:100%;}}
+@keyframes statusCycle{
+  0%{content:"Preheating oven…";}
+  33%{content:"Baking your treats…";}
+  66%{content:"Adding the frosting…";}
+  100%{content:"Ready to serve!"}
+}
+@keyframes crumbFloat{
+  0%{transform:translateY(0) rotate(0);opacity:0;}
+  20%{opacity:.8;}
+  100%{transform:translateY(-120px) rotate(180deg);opacity:0;}
+}
+
+/* Page-switch overlay */
+#page-transition{
+  position:fixed;inset:0;z-index:9000;
+  pointer-events:none;
+  background:var(--choco);
+  clip-path:inset(100% 0 0 0);
+  transition:clip-path .55s cubic-bezier(.77,0,.18,1);
+}
+#page-transition.slide-in{clip-path:inset(0% 0 0 0);pointer-events:all;}
+#page-transition.slide-out{clip-path:inset(0 0 100% 0);}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:1.1rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s;}
+nav.scrolled{background:rgba(253,246,237,.94);backdrop-filter:blur(22px);box-shadow:0 1px 30px var(--shadow);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;color:var(--choco);letter-spacing:-1px;text-decoration:none;display:flex;align-items:center;gap:.4rem;cursor:pointer;}
+.nav-logo span{color:var(--choco-warm);}
+.logo-dot{width:7px;height:7px;background:var(--pink);border-radius:50%;display:inline-block;margin-bottom:4px;}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
+.nav-links a,.nav-links button{font-size:.82rem;font-weight:600;letter-spacing:1.5px;color:var(--text-soft);text-decoration:none;text-transform:uppercase;transition:color .2s;position:relative;background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;padding:0;}
+.nav-links a::after,.nav-links button::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--choco-warm);transition:width .3s;}
+.nav-links a:hover,.nav-links button:hover{color:var(--choco);}
+.nav-links a:hover::after,.nav-links button:hover::after{width:100%;}
+.nav-links .nav-active{color:var(--choco-warm)!important;}
+.nav-links .nav-active::after{width:100%!important;}
+.nav-order{background:var(--choco)!important;color:var(--cream)!important;padding:.6rem 1.5rem!important;border-radius:50px!important;}
+.nav-order:hover{background:var(--choco-warm)!important;transform:translateY(-2px)!important;}
+.nav-order::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;}
+.hamburger span{width:26px;height:2px;background:var(--choco);border-radius:2px;transition:.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav{display:none;position:fixed;inset:0;background:var(--cream);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a,.mobile-nav button{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--choco);text-decoration:none;background:none;border:none;cursor:pointer;}
+
+/* ══════════════════════════════════════════
+   PAGE SYSTEM
+══════════════════════════════════════════ */
+.page{display:none;opacity:0;transition:opacity .5s ease;}
+.page.active{display:block;opacity:1;}
+
+/* ══════════════════════════════════════════
+   MARQUEE STRIP
+══════════════════════════════════════════ */
+.marquee-strip{background:var(--choco);padding:.9rem 0;overflow:hidden;position:relative;z-index:3;}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
+.marquee-item{display:inline-flex;align-items:center;gap:1rem;padding:0 2rem;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cream);}
+.marquee-sep{color:var(--choco-warm);}
+
+/* ══════════════════════════════════════════
+   ── PAGE 1: HOME ──
+══════════════════════════════════════════ */
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:720px;display:flex;align-items:center;overflow:hidden;}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(253,246,237,.97) 0%,rgba(253,246,237,.75) 45%,rgba(253,246,237,.08) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 4rem;max-width:700px;}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;background:white;border:1px solid rgba(196,124,60,.3);border-radius:50px;padding:.45rem 1.1rem;font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--choco-mid);margin-bottom:1.8rem;box-shadow:0 4px 20px var(--shadow);animation:fadeUp .8s ease both;}
+.hero-tag .dot{width:8px;height:8px;background:var(--green-wa);border-radius:50%;animation:dotpulse 2s infinite;}
+h1.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,6.5vw,5.5rem);font-weight:900;line-height:1.05;color:var(--choco);margin-bottom:1.4rem;animation:fadeUp .9s .1s ease both;}
+h1.hero-h1 .italic{font-style:italic;color:var(--choco-warm);}
+h1.hero-h1 .line2{display:block;}
+.hero-sub{font-size:1.1rem;font-weight:300;line-height:1.8;color:var(--text-soft);max-width:480px;margin-bottom:2.8rem;animation:fadeUp 1s .2s ease both;}
+.hero-actions{display:flex;gap:1.1rem;flex-wrap:wrap;animation:fadeUp 1s .3s ease both;}
+.btn-wa{display:inline-flex;align-items:center;gap:.7rem;background:var(--green-wa);color:white;padding:1rem 2.2rem;border-radius:50px;font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 10px 35px rgba(37,211,102,.4);transition:all .3s;}
+.btn-wa:hover{transform:translateY(-4px);box-shadow:0 18px 45px rgba(37,211,102,.5);}
+.btn-outline{display:inline-flex;align-items:center;gap:.7rem;background:transparent;color:var(--choco);padding:1rem 2.2rem;border-radius:50px;border:2px solid var(--choco);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:'Jost',sans-serif;transition:all .3s;}
+.btn-outline:hover{background:var(--choco);color:var(--cream);transform:translateY(-4px);}
+.hero-floats{position:absolute;right:0;top:0;bottom:0;width:55%;z-index:1;pointer-events:none;}
+.hf{position:absolute;font-size:3rem;filter:drop-shadow(0 12px 25px rgba(44,21,8,.15));animation:hfloat var(--d) var(--dl) ease-in-out infinite;}
+.hf1{top:18%;right:12%;--d:7s;--dl:0s;font-size:4rem;}
+.hf2{top:50%;right:22%;--d:5.5s;--dl:-2s;font-size:2.8rem;}
+.hf3{bottom:22%;right:8%;--d:6.5s;--dl:-4s;font-size:3.5rem;}
+.hf4{top:35%;right:40%;--d:8s;--dl:-1s;font-size:2.2rem;}
+.hf5{bottom:35%;right:35%;--d:6s;--dl:-3s;font-size:2.5rem;}
+.steam-area{position:absolute;right:28%;bottom:28%;z-index:1;}
+.steam-c{font-size:3.5rem;}
+.steam-lines{display:flex;gap:6px;margin-bottom:-5px;}
+.sl{width:3px;height:30px;background:linear-gradient(to top,rgba(255,255,255,.7),transparent);border-radius:4px;filter:blur(2px);animation:steam var(--d) var(--dl) ease-in-out infinite;}
+.sl:nth-child(1){--d:2.5s;--dl:0s;height:35px;}
+.sl:nth-child(2){--d:2s;--dl:.5s;}
+.sl:nth-child(3){--d:3s;--dl:1s;height:40px;}
+.scroll-line{position:absolute;bottom:2.5rem;left:4rem;z-index:2;display:flex;align-items:center;gap:1rem;color:var(--text-soft);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;}
+.scroll-line::before{content:'';width:50px;height:1px;background:var(--choco-warm);}
+
+/* ABOUT */
+#about{padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1300px;margin:0 auto;}
+.about-canvas-wrap{position:relative;}
+#about-canvas{width:100%;max-width:520px;height:440px;border-radius:30px;display:block;}
+.about-float-badge{position:absolute;bottom:-25px;right:-15px;background:white;border-radius:22px;padding:1.4rem 1.8rem;box-shadow:0 20px 60px var(--shadow);text-align:center;border-bottom:3px solid var(--choco-warm);}
+.badge-stars{color:#f5a623;font-size:1.2rem;margin-bottom:2px;}
+.badge-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--choco);line-height:1;}
+.badge-lbl{font-size:.72rem;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.pill-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--choco-warm);margin-bottom:.8rem;}
+.pill-tag::before{content:'';width:24px;height:2px;background:var(--choco-warm);border-radius:2px;}
+h2.s-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:900;line-height:1.15;color:var(--choco);margin-bottom:1.5rem;}
+h2.s-title em{font-style:italic;color:var(--choco-warm);}
+.about-p{font-size:1rem;line-height:1.85;color:var(--text-soft);margin-bottom:2.2rem;}
+.stat-row{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.stat-box{background:white;border-radius:18px;padding:1.3rem 1.7rem;box-shadow:0 8px 30px var(--shadow);flex:1;min-width:100px;text-align:center;transition:transform .3s,box-shadow .3s;border-top:3px solid var(--choco-warm);}
+.stat-box:hover{transform:translateY(-6px);box-shadow:0 18px 50px var(--shadow);}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--choco);}
+.stat-l{font-size:.72rem;color:var(--text-soft);}
+
+/* FEATURED */
+#featured{padding:7rem 4rem;background:var(--beige);}
+.feat-head{text-align:center;margin-bottom:4rem;}
+.feat-head p{color:var(--text-soft);max-width:480px;margin:.8rem auto 0;line-height:1.7;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1200px;margin:0 auto 3rem;}
+.feat-card{background:white;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px var(--shadow);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;position:relative;}
+.feat-card:hover{transform:translateY(-14px) scale(1.02);box-shadow:0 28px 70px rgba(44,21,8,.18);}
+.feat-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;overflow:hidden;}
+.feat-img span{transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+.feat-card:hover .feat-img span{transform:scale(1.2) rotate(8deg);}
+.feat-body{padding:1.6rem;}
+.feat-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--choco);margin-bottom:.35rem;}
+.feat-desc{font-size:.83rem;color:var(--text-soft);line-height:1.6;margin-bottom:.9rem;}
+.feat-price{font-weight:700;color:var(--choco-warm);font-size:.95rem;}
+.feat-badge{position:absolute;top:16px;left:16px;background:var(--pink);color:var(--choco);font-size:.68rem;font-weight:700;padding:.28rem .75rem;border-radius:50px;letter-spacing:.5px;}
+.see-all-wrap{text-align:center;}
+.btn-see-all{display:inline-flex;align-items:center;gap:.7rem;background:var(--choco);color:var(--cream);padding:1rem 2.5rem;border-radius:50px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;font-family:'Jost',sans-serif;transition:all .3s;box-shadow:0 10px 35px var(--shadow);}
+.btn-see-all:hover{background:var(--choco-warm);transform:translateY(-3px);}
+
+/* SHOWCASE */
+#showcase{padding:7rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.showcase-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.sp{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(196,124,60,.5),transparent);animation:pdrift var(--d) var(--dl) ease-in-out infinite;}
+#showcase-canvas{width:100%;max-width:950px;height:460px;margin:3rem auto 0;display:block;border-radius:32px;box-shadow:0 30px 80px rgba(44,21,8,.18);}
+
+/* REVIEWS */
+#reviews{padding:7rem 4rem;background:var(--beige);}
+.rev-head{text-align:center;margin-bottom:4rem;}
+.g-badge{display:inline-flex;align-items:center;gap:.8rem;background:white;border-radius:50px;padding:.8rem 1.8rem;box-shadow:0 8px 30px var(--shadow);margin-bottom:1.2rem;font-size:.88rem;font-weight:600;color:var(--choco);}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;max-width:1100px;margin:0 auto;}
+.rev-card{background:white;border-radius:22px;padding:2rem;box-shadow:0 8px 30px var(--shadow);position:relative;overflow:hidden;transition:transform .3s;border-left:4px solid var(--choco-warm);}
+.rev-card:hover{transform:translateY(-7px);}
+.rev-card::after{content:'"';position:absolute;bottom:-20px;right:16px;font-size:9rem;font-family:'Playfair Display',serif;color:var(--beige);line-height:1;}
+.rev-stars{color:#f5a623;font-size:1.1rem;margin-bottom:.8rem;}
+.rev-text{font-size:.95rem;line-height:1.75;color:var(--text-soft);font-style:italic;margin-bottom:1.2rem;position:relative;z-index:1;}
+.rev-name{font-weight:700;color:var(--choco);font-size:.9rem;}
+.rev-sub{font-size:.72rem;color:var(--text-soft);}
+
+/* LOCATION */
+#location{padding:7rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1300px;margin:0 auto;}
+.loc-info h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--choco);margin-bottom:1.2rem;}
+.loc-info h3 em{font-style:italic;color:var(--choco-warm);}
+.loc-info p{color:var(--text-soft);line-height:1.8;margin-bottom:.6rem;}
+.loc-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+.loc-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.9rem;border-radius:50px;font-weight:600;font-size:.88rem;text-decoration:none;transition:all .2s;}
+.loc-btn-dark{background:var(--choco);color:var(--cream);}
+.loc-btn-dark:hover{background:var(--choco-mid);transform:translateY(-3px);}
+.loc-btn-out{border:2px solid var(--choco);color:var(--choco);}
+.loc-btn-out:hover{background:var(--choco);color:var(--cream);}
+.map-wrap{border-radius:28px;overflow:hidden;box-shadow:0 20px 60px var(--shadow);height:400px;}
+.map-wrap iframe{width:100%;height:100%;border:0;}
+
+/* ORDER CTA */
+#order-cta{padding:7rem 4rem;background:var(--choco);text-align:center;position:relative;overflow:hidden;}
+#order-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(196,124,60,.25) 0%,transparent 65%);}
+.order-inner{position:relative;z-index:1;}
+.order-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.8rem);color:var(--cream);margin-bottom:1rem;}
+.order-inner h2 em{font-style:italic;color:var(--choco-warm);}
+.order-inner p{color:rgba(245,230,211,.65);font-size:1.05rem;margin-bottom:2.8rem;line-height:1.7;}
+.wa-btn{display:inline-flex;align-items:center;gap:1rem;background:var(--green-wa);color:white;padding:1.3rem 3.2rem;border-radius:50px;font-size:1.15rem;font-weight:700;text-decoration:none;box-shadow:0 16px 50px rgba(37,211,102,.4);animation:wapulse 2.5s ease-in-out infinite;transition:transform .3s;}
+.wa-btn:hover{transform:translateY(-5px) scale(1.03);}
+
+/* ══════════════════════════════════════════
+   ── PAGE 2: MENU ──
+══════════════════════════════════════════ */
+
+/* MENU HERO */
+#menu-hero{position:relative;padding:10rem 4rem 5rem;background:var(--choco);overflow:hidden;text-align:center;}
+#menu-hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;}
+.mh-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(44,21,8,.1) 0%,rgba(44,21,8,.7) 100%);}
+.mh-content{position:relative;z-index:2;}
+.mh-tag{display:inline-flex;align-items:center;gap:.6rem;background:rgba(253,246,237,.12);border:1px solid rgba(196,124,60,.4);border-radius:50px;padding:.45rem 1.1rem;font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--beige);margin-bottom:1.5rem;animation:fadeUp .8s ease both;}
+h1.mh-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:var(--cream);line-height:1.05;margin-bottom:1.2rem;animation:fadeUp .9s .1s ease both;}
+h1.mh-title em{font-style:italic;color:var(--choco-warm);}
+.mh-sub{font-size:1.05rem;color:rgba(245,230,211,.65);max-width:520px;margin:0 auto 2.5rem;line-height:1.75;animation:fadeUp 1s .2s ease both;}
+
+/* FILTER BAR */
+.filter-bar{position:sticky;top:74px;z-index:100;background:rgba(253,246,237,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(196,124,60,.2);padding:1.1rem 4rem;display:flex;gap:.8rem;overflow-x:auto;scrollbar-width:none;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.3rem;border-radius:50px;border:1.5px solid rgba(196,124,60,.25);background:white;color:var(--text-soft);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:'Jost',sans-serif;}
+.filter-btn:hover{border-color:var(--choco-warm);color:var(--choco-warm);}
+.filter-btn.active{background:var(--choco);border-color:var(--choco);color:var(--cream);}
+
+/* MENU SECTIONS */
+.menu-wrapper{max-width:1300px;margin:0 auto;padding:4rem 4rem 6rem;}
+.menu-section{margin-bottom:5rem;}
+.menu-section-head{display:flex;align-items:center;gap:1.5rem;margin-bottom:2.5rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(196,124,60,.2);}
+.sec-icon{font-size:2.5rem;}
+.sec-titles h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--choco);}
+.sec-titles h3 em{font-style:italic;color:var(--choco-warm);}
+.sec-titles p{font-size:.83rem;color:var(--text-soft);margin-top:2px;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem;}
+.menu-card{background:white;border-radius:24px;overflow:hidden;box-shadow:0 6px 25px var(--shadow);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;position:relative;}
+.menu-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 24px 60px rgba(44,21,8,.18);}
+.card-img{height:165px;display:flex;align-items:center;justify-content:center;font-size:5rem;overflow:hidden;}
+.card-img span{transition:transform .5s cubic-bezier(.34,1.56,.64,1);display:block;}
+.menu-card:hover .card-img span{transform:scale(1.2) rotate(8deg);}
+.card-body{padding:1.4rem;}
+.card-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--choco);margin-bottom:.3rem;}
+.card-desc{font-size:.82rem;color:var(--text-soft);line-height:1.6;margin-bottom:.9rem;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;}
+.card-price{font-weight:700;color:var(--choco-warm);font-size:.92rem;}
+.card-veg{width:16px;height:16px;border:2px solid #22c55e;border-radius:3px;display:flex;align-items:center;justify-content:center;}
+.card-veg::after{content:'';width:7px;height:7px;background:#22c55e;border-radius:50%;}
+.card-nonveg{width:16px;height:16px;border:2px solid #ef4444;border-radius:3px;display:flex;align-items:center;justify-content:center;}
+.card-nonveg::after{content:'';width:7px;height:7px;background:#ef4444;border-radius:50%;}
+.card-badge{position:absolute;top:14px;left:14px;background:var(--pink);color:var(--choco);font-size:.67rem;font-weight:700;padding:.25rem .7rem;border-radius:50px;letter-spacing:.5px;}
+.card-badge.sig{background:var(--gold);}
+.card-badge.hot{background:#ff6b35;color:white;}
+
+/* CUSTOM CAKE SECTION */
+.custom-cake-section{background:var(--choco);border-radius:32px;padding:4rem;margin-bottom:5rem;position:relative;overflow:hidden;}
+.custom-cake-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(196,124,60,.2) 0%,transparent 60%);}
+.ccs-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.ccs-text h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:var(--cream);margin-bottom:1rem;line-height:1.2;}
+.ccs-text h2 em{font-style:italic;color:var(--choco-warm);}
+.ccs-text p{color:rgba(245,230,211,.65);line-height:1.75;margin-bottom:2rem;font-size:.97rem;}
+.ccs-list{list-style:none;margin-bottom:2rem;}
+.ccs-list li{color:rgba(245,230,211,.75);font-size:.9rem;line-height:2;display:flex;align-items:center;gap:.6rem;}
+.ccs-list li::before{content:'✓';color:var(--choco-warm);font-weight:700;}
+#custom-cake-canvas{width:100%;max-width:400px;height:380px;display:block;margin:0 auto;}
+
+/* ORDER BAR */
+.order-bar{background:var(--beige);padding:4rem;text-align:center;border-top:1px solid rgba(196,124,60,.2);}
+.order-bar h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--choco);margin-bottom:.8rem;}
+.order-bar h2 em{font-style:italic;color:var(--choco-warm);}
+.order-bar p{color:var(--text-soft);margin-bottom:2rem;}
+.wa-btn-lg{display:inline-flex;align-items:center;gap:1rem;background:var(--green-wa);color:white;padding:1.2rem 3rem;border-radius:50px;font-size:1.1rem;font-weight:700;text-decoration:none;box-shadow:0 14px 45px rgba(37,211,102,.4);animation:wapulse 2.5s ease-in-out infinite;transition:transform .3s;}
+.wa-btn-lg:hover{transform:translateY(-4px) scale(1.03);}
+
+/* ══════════════════════════════════════════
+   FOOTER (shared)
+══════════════════════════════════════════ */
+footer{background:#1a0b03;padding:5rem 4rem 0;color:var(--beige);position:relative;}
+.foot-shelf{overflow:hidden;border-bottom:1px solid rgba(196,124,60,.2);padding:.8rem 0;}
+.shelf-scroll{display:flex;white-space:nowrap;animation:marquee 18s linear infinite;font-size:2.2rem;gap:1.5rem;}
+.foot-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:3rem;margin:3rem 0 4rem;}
+.foot-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--cream);margin-bottom:1rem;}
+.foot-logo span{color:var(--choco-warm);}
+.foot-brand p{color:rgba(245,230,211,.5);font-size:.88rem;line-height:1.8;}
+.foot-social{display:flex;gap:.8rem;margin-top:1.5rem;}
+.fsoc{width:38px;height:38px;background:rgba(255,255,255,.07);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;text-decoration:none;transition:all .2s;}
+.fsoc:hover{background:var(--choco-warm);transform:translateY(-3px);}
+.foot-col h4{font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--choco-warm);margin-bottom:1.3rem;}
+.foot-col a,.foot-col p{display:block;color:rgba(245,230,211,.5);font-size:.88rem;line-height:2.2;text-decoration:none;transition:color .2s;background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;}
+.foot-col a:hover,.foot-col button:hover{color:var(--choco-warm);}
+.foot-col button{display:block;color:rgba(245,230,211,.5);font-size:.88rem;line-height:2.2;background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;text-align:left;}
+.foot-col button:hover{color:var(--choco-warm);}
+.foot-open{color:#4ade80!important;font-weight:600;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.07);padding:1.8rem 0;text-align:center;color:rgba(245,230,211,.3);font-size:.78rem;}
+
+/* ══════════════════════════════════════════
+   REVEAL ANIMATION
+══════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* ══════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes hfloat{0%,100%{transform:translateY(0) rotate(0);}40%{transform:translateY(-22px) rotate(6deg);}70%{transform:translateY(-10px) rotate(-4deg);}}
+@keyframes steam{0%{opacity:0;transform:translateY(0)scaleX(1);}50%{opacity:.8;transform:translateY(-20px)scaleX(1.4);}100%{opacity:0;transform:translateY(-45px)scaleX(.7);}}
+@keyframes dotpulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}50%{box-shadow:0 0 0 8px rgba(37,211,102,0);}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes wapulse{0%,100%{box-shadow:0 16px 50px rgba(37,211,102,.4);}50%{box-shadow:0 16px 70px rgba(37,211,102,.7);}}
+@keyframes pdrift{0%{opacity:0;transform:translateY(0);}20%{opacity:.6;}80%{opacity:.2;}100%{opacity:0;transform:translateY(-180px) translateX(calc(var(--dx)*1px));}}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1000px){
+  nav,.filter-bar,.menu-wrapper,.order-bar,footer,#about,#featured,#showcase,#reviews,#location,#order-cta,#menu-hero{padding-left:1.5rem;padding-right:1.5rem;}
+  #about,#location{grid-template-columns:1fr;gap:3rem;}
+  .feat-grid{grid-template-columns:1fr 1fr;}
+  .rev-grid{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .ccs-inner{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .feat-grid,.rev-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column;}
+  .hf3,.hf4,.hf5{display:none;}
+  h1.hero-h1{font-size:2.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE TRANSITION OVERLAY -->
+<div id="page-transition"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-crumbs" id="loaderCrumbs"></div>
+  <div class="loader-oven">
+    <div class="loader-cake">
+      <div class="cake-candles">
+        <div class="candle"><div class="candle-flame"></div><div class="candle-body"></div></div>
+        <div class="candle"><div class="candle-flame"></div><div class="candle-body"></div></div>
+        <div class="candle"><div class="candle-flame"></div><div class="candle-body"></div></div>
+      </div>
+      <div class="cake-frost"></div>
+      <div class="cake-top"></div>
+      <div class="cake-mid"></div>
+      <div class="cake-base"></div>
+    </div>
+    <div class="loader-steam">
+      <div class="wsp wsp1"></div><div class="wsp wsp2"></div><div class="wsp wsp3"></div>
+    </div>
+  </div>
+  <div class="loader-brand">Bun<span>World</span></div>
+  <div class="loader-tagline">Malleshwaram · Bengaluru</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-status" id="loaderStatus">Preheating oven…</div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <a class="nav-logo" onclick="showPage('home')" style="cursor:pointer"><div class="logo-dot"></div>Bun<span>World</span></a>
+  <ul class="nav-links">
+    <li><button onclick="showPage('home');scrollToSection('about')" class="nav-link-btn">About</button></li>
+    <li><button onclick="showPage('menu')" class="nav-link-btn" id="nav-menu-btn">Menu</button></li>
+    <li><button onclick="showPage('home');scrollToSection('reviews')" class="nav-link-btn">Reviews</button></li>
+    <li><button onclick="showPage('home');scrollToSection('location')" class="nav-link-btn">Location</button></li>
+    <li><a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" class="nav-order">Order Now 🥐</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeNav()">Home</button>
+  <button onclick="showPage('home');scrollToSection('about');closeNav()">About</button>
+  <button onclick="showPage('menu');closeNav()">Our Menu</button>
+  <button onclick="showPage('home');scrollToSection('reviews');closeNav()">Reviews</button>
+  <button onclick="showPage('home');scrollToSection('location');closeNav()">Location</button>
+  <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" onclick="closeNav()">Order on WhatsApp</a>
+</div>
+
+<!-- ╔══════════════════════════════════╗
+     ║         PAGE 1: HOME             ║
+     ╚══════════════════════════════════╝ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-floats">
+      <div class="hf hf1">🎂</div>
+      <div class="hf hf2">🥐</div>
+      <div class="hf hf3">🍞</div>
+      <div class="hf hf4">🧁</div>
+      <div class="hf hf5">🥧</div>
+      <div class="steam-area">
+        <div class="steam-lines"><div class="sl"></div><div class="sl"></div><div class="sl"></div></div>
+        <div class="steam-c">☕</div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span>Malleshwaram's Favourite Bakery</div>
+      <h1 class="hero-h1">Bun World –<br><span class="italic">Fresh Bakery</span><span class="line2">Delights</span></h1>
+      <p class="hero-sub">Freshly baked cakes, buns, sandwiches, and pastries served daily with love. Made with the finest ingredients since years.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" class="btn-wa">
+          <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.844L.057 23.888l6.194-1.623A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.008-1.369l-.36-.213-3.713.973.99-3.617-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
+          Order on WhatsApp
+        </a>
+        <button class="btn-outline" onclick="showPage('menu')">🍰 View Full Menu →</button>
+      </div>
+    </div>
+    <div class="scroll-line">Scroll Down</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span class="marquee-item">🎂 Custom Cakes<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🥐 Fresh Buns Daily<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🍰 Pastries & Puffs<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">☕ Snacks & Sandwiches<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">⭐ 4.2 Google Rating<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">💚 100% Vegetarian<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">📍 Malleshwaram, Bengaluru<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🎂 Custom Cakes<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🥐 Fresh Buns Daily<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🍰 Pastries & Puffs<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">☕ Snacks & Sandwiches<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">⭐ 4.2 Google Rating<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">💚 100% Vegetarian<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">📍 Malleshwaram, Bengaluru<span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-canvas-wrap reveal">
+      <canvas id="about-canvas"></canvas>
+      <div class="about-float-badge">
+        <div class="badge-stars">★★★★★</div>
+        <div class="badge-num">4.2</div>
+        <div class="badge-lbl">Google Rating</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="pill-tag">Our Story</div>
+      <h2 class="s-title">A Slice of <em>Pure Love</em><br>& Tradition</h2>
+      <p class="about-p">Bun World is a popular vegetarian bakery in Malleshwaram known for fresh cakes, pastries, buns, sandwiches, and snacks at pocket-friendly prices. With a warm atmosphere and friendly staff, Bun World has become a favourite spot for quick bites and customised cakes for every occasion.</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-n">4.2★</div><div class="stat-l">Google Rating</div></div>
+        <div class="stat-box"><div class="stat-n">3500+</div><div class="stat-l">Happy Reviews</div></div>
+        <div class="stat-box"><div class="stat-n">Daily</div><div class="stat-l">Fresh Baked</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MENU PREVIEW -->
+  <section id="featured">
+    <div class="feat-head reveal">
+      <div class="pill-tag" style="justify-content:center">Fan Favourites</div>
+      <h2 class="s-title" style="text-align:center">Our <em>Best Sellers</em></h2>
+      <p>A taste of what awaits you at Bun World. Every item baked fresh daily.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-img" style="background:linear-gradient(135deg,#fdf6ed,#fde8ef)"><span>🍯</span></div>
+        <div class="feat-badge">⭐ Popular</div>
+        <div class="feat-body"><div class="feat-name">Honey Cake</div><div class="feat-desc">Golden honey-layered sponge with silky cream frosting.</div><div class="feat-price">From ₹80</div></div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)"><span>🍫</span></div>
+        <div class="feat-badge">💝 Must Try</div>
+        <div class="feat-body"><div class="feat-name">Chocolate Truffle Pastry</div><div class="feat-desc">Rich dark ganache layered on a decadent chocolate sponge.</div><div class="feat-price">From ₹60</div></div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)"><span>🥐</span></div>
+        <div class="feat-badge" style="background:#ff6b35;color:white;">🔥 Hot Fav</div>
+        <div class="feat-body"><div class="feat-name">Egg Puff</div><div class="feat-desc">Flaky golden pastry shell with savoury egg filling.</div><div class="feat-price">From ₹15</div></div>
+      </div>
+    </div>
+    <div class="see-all-wrap reveal">
+      <button class="btn-see-all" onclick="showPage('menu')">View Full Menu &nbsp;→</button>
+    </div>
+  </section>
+
+  <!-- 3D SHOWCASE -->
+  <section id="showcase">
+    <div class="showcase-particles" id="sp-home"></div>
+    <div class="reveal">
+      <div class="pill-tag" style="justify-content:center">Our Bakery</div>
+      <h2 class="s-title" style="text-align:center">Step Inside <em>Our World</em></h2>
+      <p style="color:var(--text-soft);max-width:480px;margin:.8rem auto;line-height:1.7;text-align:center;">Where flour, butter, and love come together every single morning.</p>
+    </div>
+    <canvas id="showcase-canvas" class="reveal"></canvas>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="rev-head reveal">
+      <div class="g-badge">⭐ 4.2 on Google &nbsp;·&nbsp; 3,500+ Reviews</div>
+      <div class="pill-tag" style="justify-content:center">Happy Customers</div>
+      <h2 class="s-title" style="text-align:center">What They <em>Say About Us</em></h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Simple, warm and rustic bakery with great staff. The buns are always fresh and the prices are very reasonable. My go-to every week!"</p><div class="rev-name">Vinayak Bhatt</div><div class="rev-sub">Local Guide · Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Pastries, puffs and buns are fresh and yummy. Their egg puffs are one of the best I've had in Bengaluru. Highly recommend!"</p><div class="rev-name">Hari Krishna</div><div class="rev-sub">Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★☆</div><p class="rev-text">"Tasty buns and nice flavours overall. The honey cake is divine and the chocolate truffle pastry is a must-have every visit!"</p><div class="rev-name">Vivek Krishnan</div><div class="rev-sub">Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Best bakery in Malleshwaram! The custom cakes are beautiful and delicious. Everyone at the party absolutely loved it!"</p><div class="rev-name">Priya Sharma</div><div class="rev-sub">Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Such fresh produce every day. Perfectly soft buns and great value for money – you won't find better quality at these prices!"</p><div class="rev-name">Ravi Kumar</div><div class="rev-sub">Local Guide · Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★☆</div><p class="rev-text">"Love this place! The veg submarine is my daily breakfast. Quick service and the staff always greets you with a smile!"</p><div class="rev-name">Sneha Reddy</div><div class="rev-sub">Google Review</div></div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="loc-info reveal">
+      <div class="pill-tag">Find Us</div>
+      <h3>Visit <em>Bun World</em></h3>
+      <p>We're nestled in the heart of Malleshwaram, one of Bengaluru's most beloved neighbourhoods.</p>
+      <p>📍 &nbsp;61, 8th Main Rd, Malleshwaram<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bengaluru, Karnataka 560055</p>
+      <p>🕐 &nbsp;Open daily until <strong>9:00 PM</strong></p>
+      <p>📞 &nbsp;<a href="tel:09591797002" style="color:var(--choco-warm);text-decoration:none;font-weight:600">09591797002</a></p>
+      <div class="loc-btns">
+        <a href="https://maps.google.com/?q=61+8th+Main+Rd+Malleshwaram+Bengaluru+Karnataka+560055" target="_blank" class="loc-btn loc-btn-dark">📍 Get Directions</a>
+        <a href="tel:09591797002" class="loc-btn loc-btn-out">📞 Call Us</a>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.6476!2d77.5668!3d13.0082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17c3b9e35d83%3A0x6d37cb9e3c0d80c0!2sMalleshwaram%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- ORDER CTA -->
+  <section id="order-cta">
+    <div class="order-inner">
+      <div class="pill-tag" style="justify-content:center;color:var(--choco-warm)">Order Fresh</div>
+      <h2>Order Your Dream Cake<br>on <em>WhatsApp</em></h2>
+      <p>Custom cakes for every celebration. Chat with us and we'll bake your perfect cake fresh!</p>
+      <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" class="wa-btn">
+        <svg width="26" height="26" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.844L.057 23.888l6.194-1.623A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.008-1.369l-.36-.213-3.713.973.99-3.617-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
+        Order Fresh Cakes on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER HOME -->
+  <footer>
+    <div class="foot-shelf"><div class="shelf-scroll">🎂 &nbsp;🥐 &nbsp;🍰 &nbsp;🥖 &nbsp;🧁 &nbsp;🍩 &nbsp;☕ &nbsp;🥧 &nbsp;🍫 &nbsp;🧇 &nbsp;🎂 &nbsp;🥐 &nbsp;🍰 &nbsp;🥖 &nbsp;🧁 &nbsp;🍩 &nbsp;☕ &nbsp;🥧 &nbsp;🍫 &nbsp;🧇 &nbsp;🎂 &nbsp;🥐 &nbsp;🍰 &nbsp;🥖 &nbsp;🧁 &nbsp;🍩 &nbsp;☕ &nbsp;🥧 &nbsp;🍫 &nbsp;🧇</div></div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo">Bun<span>World</span></div>
+        <p>Malleshwaram's beloved vegetarian bakery. Freshly baked cakes, buns, pastries, and sandwiches served daily with love.</p>
+        <div class="foot-social">
+          <a href="#" class="fsoc">📘</a><a href="#" class="fsoc">📸</a>
+          <a href="https://wa.me/919591797002" target="_blank" class="fsoc">💬</a>
+          <a href="https://maps.google.com/?q=Bun+World+Malleshwaram" target="_blank" class="fsoc">📍</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <button onclick="showPage('home');window.scrollTo(0,0)">Home</button>
+        <button onclick="scrollToSection('about')">About</button>
+        <button onclick="showPage('menu')">Full Menu</button>
+        <button onclick="scrollToSection('reviews')">Reviews</button>
+        <button onclick="scrollToSection('location')">Location</button>
+      </div>
+      <div class="foot-col">
+        <h4>Address</h4>
+        <p>61, 8th Main Rd</p><p>Malleshwaram</p><p>Bengaluru 560055</p>
+        <a href="tel:09591797002" style="margin-top:.5rem">📞 09591797002</a>
+      </div>
+      <div class="foot-col">
+        <h4>Hours</h4>
+        <p>Monday – Sunday</p>
+        <p class="foot-open">● Open Until 9:00 PM</p>
+        <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" style="margin-top:1rem;color:#4ade80;font-weight:700;">Order on WhatsApp →</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2025 Bun World, Malleshwaram, Bengaluru. Made with ❤️ and lots of flour.</div>
+  </footer>
+
+</div><!-- /page-home -->
+
+<!-- ╔══════════════════════════════════╗
+     ║         PAGE 2: MENU             ║
+     ╚══════════════════════════════════╝ -->
+<div id="page-menu" class="page">
+
+  <!-- MENU HERO -->
+  <section id="menu-hero">
+    <canvas id="menu-hero-canvas"></canvas>
+    <div class="mh-overlay"></div>
+    <div class="mh-content">
+      <div class="mh-tag">🥐 Fresh Baked Daily</div>
+      <h1 class="mh-title">Our Full <em>Menu</em></h1>
+      <p class="mh-sub">Every item freshly baked each morning with love and premium ingredients. From pocket-friendly snacks to showstopper celebration cakes.</p>
+      <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" class="btn-wa" style="animation:none;display:inline-flex;margin:0 auto;">
+        <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.844L.057 23.888l6.194-1.623A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.008-1.369l-.36-.213-3.713.973.99-3.617-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span class="marquee-item">🎂 Cakes<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🥐 Buns & Puffs<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🥪 Sandwiches<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🍰 Pastries<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">☕ Snacks<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">💚 Vegetarian Options<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">💰 Prices from ₹1<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🎂 Cakes<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🥐 Buns & Puffs<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🥪 Sandwiches<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">🍰 Pastries<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">☕ Snacks<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">💚 Vegetarian Options<span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">💰 Prices from ₹1<span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterMenu('all',this)">🍽️ All Items</button>
+    <button class="filter-btn" onclick="filterMenu('cakes',this)">🎂 Cakes</button>
+    <button class="filter-btn" onclick="filterMenu('pastries',this)">🍰 Pastries</button>
+    <button class="filter-btn" onclick="filterMenu('buns',this)">🥐 Buns & Puffs</button>
+    <button class="filter-btn" onclick="filterMenu('sandwiches',this)">🥪 Sandwiches</button>
+    <button class="filter-btn" onclick="filterMenu('snacks',this)">☕ Snacks</button>
+  </div>
+
+  <!-- MENU ITEMS -->
+  <div class="menu-wrapper">
+
+    <!-- CAKES -->
+    <div class="menu-section reveal" data-cat="cakes" id="sec-cakes">
+      <div class="menu-section-head"><div class="sec-icon">🎂</div><div class="sec-titles"><h3>Our <em>Cakes</em></h3><p>Custom & ready-made cakes for every occasion</p></div></div>
+      <div class="menu-grid">
+        <div class="menu-card" data-cat="cakes"><div class="card-img" style="background:linear-gradient(135deg,#fdf6ed,#fde8ef)"><span>🍯</span></div><div class="card-badge">⭐ Popular</div><div class="card-body"><div class="card-name">Honey Cake</div><div class="card-desc">Light sponge layered with golden honey cream and a delicate glaze finish.</div><div class="card-footer"><div class="card-price">₹80 – ₹200</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="cakes"><div class="card-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)"><span>🌸</span></div><div class="card-badge sig">⭐ Signature</div><div class="card-body"><div class="card-name">White Forest Cake</div><div class="card-desc">Light cream and cherries layered on a classic white sponge base.</div><div class="card-footer"><div class="card-price">₹200 – ₹600</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="cakes"><div class="card-img" style="background:linear-gradient(135deg,#2c1508,#6b3319)"><span>🍫</span></div><div class="card-badge sig">👑 Showstopper</div><div class="card-body"><div class="card-name">Rich Chocolate Truffle Cake</div><div class="card-desc">Our signature. Layers of indulgent dark chocolate ganache perfection.</div><div class="card-footer"><div class="card-price">₹250 – ₹800</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="cakes"><div class="card-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082)"><span>🍋</span></div><div class="card-body"><div class="card-name">Butterscotch Cake</div><div class="card-desc">Rich butterscotch cream with caramel drizzle on a soft sponge.</div><div class="card-footer"><div class="card-price">₹180 – ₹550</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="cakes"><div class="card-img" style="background:linear-gradient(135deg,#fce4ec,#f48fb1)"><span>🍓</span></div><div class="card-body"><div class="card-name">Strawberry Fresh Cream Cake</div><div class="card-desc">Fresh strawberries layered with whipped cream on a vanilla sponge.</div><div class="card-footer"><div class="card-price">₹200 – ₹600</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="cakes"><div class="card-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)"><span>🥭</span></div><div class="card-body"><div class="card-name">Mango Cream Cake</div><div class="card-desc">Seasonal mango pulp cream cake — a Bengaluru summer favourite.</div><div class="card-footer"><div class="card-price">₹200 – ₹550</div><div class="card-veg"></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- PASTRIES -->
+    <div class="menu-section reveal" data-cat="pastries" id="sec-pastries">
+      <div class="menu-section-head"><div class="sec-icon">🍰</div><div class="sec-titles"><h3>Pastries & <em>Sweets</em></h3><p>Individual portions of pure indulgence</p></div></div>
+      <div class="menu-grid">
+        <div class="menu-card" data-cat="pastries"><div class="card-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)"><span>🍫</span></div><div class="card-badge">💝 Must Try</div><div class="card-body"><div class="card-name">Chocolate Truffle Pastry</div><div class="card-desc">Rich dark ganache layered on a decadent chocolate sponge slice.</div><div class="card-footer"><div class="card-price">₹60 – ₹120</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="pastries"><div class="card-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)"><span>🌼</span></div><div class="card-body"><div class="card-name">Butterscotch Pastry</div><div class="card-desc">Caramel butterscotch cream on a golden sponge with crunch toppings.</div><div class="card-footer"><div class="card-price">₹55 – ₹100</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="pastries"><div class="card-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)"><span>🍍</span></div><div class="card-body"><div class="card-name">Pineapple Pastry</div><div class="card-desc">Fresh pineapple cream on a soft vanilla sponge — a classic favourite.</div><div class="card-footer"><div class="card-price">₹50 – ₹90</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="pastries"><div class="card-img" style="background:linear-gradient(135deg,#fdf6ed,#fde8ef)"><span>🍒</span></div><div class="card-body"><div class="card-name">Black Forest Pastry</div><div class="card-desc">Dark chocolate sponge with cream and cherries — a timeless classic.</div><div class="card-footer"><div class="card-price">₹60 – ₹110</div><div class="card-veg"></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- BUNS & PUFFS -->
+    <div class="menu-section reveal" data-cat="buns" id="sec-buns">
+      <div class="menu-section-head"><div class="sec-icon">🥐</div><div class="sec-titles"><h3>Buns & <em>Puffs</em></h3><p>Fresh from the oven every morning</p></div></div>
+      <div class="menu-grid">
+        <div class="menu-card" data-cat="buns"><div class="card-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)"><span>🥚</span></div><div class="card-badge hot">🔥 Hot Fav</div><div class="card-body"><div class="card-name">Egg Puff</div><div class="card-desc">Flaky golden pastry shell with a savoury egg filling. Served warm.</div><div class="card-footer"><div class="card-price">₹15 – ₹30</div><div class="card-nonveg"></div></div></div></div>
+        <div class="menu-card" data-cat="buns"><div class="card-img" style="background:linear-gradient(135deg,#e8f5e9,#dcedc8)"><span>🥦</span></div><div class="card-badge">💚 Veg</div><div class="card-body"><div class="card-name">Veg Puff</div><div class="card-desc">Crispy puff pastry filled with spiced potato and veggie stuffing.</div><div class="card-footer"><div class="card-price">₹12 – ₹25</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="buns"><div class="card-img" style="background:linear-gradient(135deg,#fdf6ed,#f5e6d3)"><span>🧆</span></div><div class="card-body"><div class="card-name">Plain Bun</div><div class="card-desc">Soft, pillowy plain bun baked fresh every morning. A bakery staple.</div><div class="card-footer"><div class="card-price">₹5 – ₹15</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="buns"><div class="card-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082)"><span>🍞</span></div><div class="card-body"><div class="card-name">Cream Bun</div><div class="card-desc">Sweet bun filled with lightly whipped cream. A childhood favourite.</div><div class="card-footer"><div class="card-price">₹15 – ₹30</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="buns"><div class="card-img" style="background:linear-gradient(135deg,#2c1508,#6b3319)"><span>🍫</span></div><div class="card-badge sig">⭐ Popular</div><div class="card-body"><div class="card-name">Chocolate Bun</div><div class="card-desc">Soft bun swirled with rich chocolate filling. A crowd-pleaser.</div><div class="card-footer"><div class="card-price">₹20 – ₹35</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="buns"><div class="card-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)"><span>🫙</span></div><div class="card-body"><div class="card-name">Jam Bun</div><div class="card-desc">Fluffy bun filled with sweet fruity jam and dusted with icing sugar.</div><div class="card-footer"><div class="card-price">₹15 – ₹28</div><div class="card-veg"></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- SANDWICHES -->
+    <div class="menu-section reveal" data-cat="sandwiches" id="sec-sandwiches">
+      <div class="menu-section-head"><div class="sec-icon">🥪</div><div class="sec-titles"><h3>Sandwiches & <em>Subs</em></h3><p>Freshly prepared with quality fillings</p></div></div>
+      <div class="menu-grid">
+        <div class="menu-card" data-cat="sandwiches"><div class="card-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)"><span>🥖</span></div><div class="card-badge">⭐ Popular</div><div class="card-body"><div class="card-name">Veg Submarine</div><div class="card-desc">Freshly baked sub bun loaded with crisp vegetables and house sauce.</div><div class="card-footer"><div class="card-price">₹60 – ₹120</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="sandwiches"><div class="card-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)"><span>🥚</span></div><div class="card-body"><div class="card-name">Egg Sandwich</div><div class="card-desc">Fluffy egg filling with herbs and seasoning on soft-toasted bread.</div><div class="card-footer"><div class="card-price">₹30 – ₹60</div><div class="card-nonveg"></div></div></div></div>
+        <div class="menu-card" data-cat="sandwiches"><div class="card-img" style="background:linear-gradient(135deg,#e8f5e9,#dcedc8)"><span>🥗</span></div><div class="card-badge hot">🔥 Bestseller</div><div class="card-body"><div class="card-name">Veg Grilled Sandwich</div><div class="card-desc">Crispy grilled sandwich with seasonal veggie stuffing, pressed to perfection.</div><div class="card-footer"><div class="card-price">₹50 – ₹90</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="sandwiches"><div class="card-img" style="background:linear-gradient(135deg,#fdf6ed,#fde8ef)"><span>🧀</span></div><div class="card-body"><div class="card-name">Cheese Sandwich</div><div class="card-desc">Melted cheese on toasted bread with a light buttery spread.</div><div class="card-footer"><div class="card-price">₹40 – ₹75</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="sandwiches"><div class="card-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082)"><span>🌽</span></div><div class="card-body"><div class="card-name">Corn & Cheese Toast</div><div class="card-desc">Sweet corn and cheese baked on thick toast. A popular quick bite.</div><div class="card-footer"><div class="card-price">₹45 – ₹80</div><div class="card-veg"></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-section reveal" data-cat="snacks" id="sec-snacks">
+      <div class="menu-section-head"><div class="sec-icon">☕</div><div class="sec-titles"><h3>Snacks & <em>Bites</em></h3><p>Perfect with your tea or coffee</p></div></div>
+      <div class="menu-grid">
+        <div class="menu-card" data-cat="snacks"><div class="card-img" style="background:linear-gradient(135deg,#fff3e0,#ffcc80)"><span>🧇</span></div><div class="card-badge">💰 Best Value</div><div class="card-body"><div class="card-name">Khara Biscuit</div><div class="card-desc">Savoury crispy biscuit with cumin and pepper — a Bengaluru classic.</div><div class="card-footer"><div class="card-price">₹5 – ₹20</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="snacks"><div class="card-img" style="background:linear-gradient(135deg,#fdf6ed,#f5e6d3)"><span>🍩</span></div><div class="card-body"><div class="card-name">Dilkush</div><div class="card-desc">Puff pastry filled with sweet coconut and dry fruit mixture.</div><div class="card-footer"><div class="card-price">₹15 – ₹30</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="snacks"><div class="card-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)"><span>🌿</span></div><div class="card-body"><div class="card-name">Atta Biscuit</div><div class="card-desc">Wholesome whole wheat biscuit, mildly sweet and perfectly crumbly.</div><div class="card-footer"><div class="card-price">₹5 – ₹20</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="snacks"><div class="card-img" style="background:linear-gradient(135deg,#fce4ec,#f48fb1)"><span>🫐</span></div><div class="card-body"><div class="card-name">Plum Cake</div><div class="card-desc">Rich fruit and nut cake — our festive special available year-round.</div><div class="card-footer"><div class="card-price">₹40 – ₹100</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="snacks"><div class="card-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082)"><span>🥐</span></div><div class="card-body"><div class="card-name">Croissant</div><div class="card-desc">Buttery, flaky croissant baked to a perfect golden crisp each morning.</div><div class="card-footer"><div class="card-price">₹30 – ₹60</div><div class="card-veg"></div></div></div></div>
+        <div class="menu-card" data-cat="snacks"><div class="card-img" style="background:linear-gradient(135deg,#f3e5f5,#ce93d8)"><span>🫓</span></div><div class="card-body"><div class="card-name">Bread Loaf</div><div class="card-desc">Freshly baked white or brown bread loaf. Sliced or whole available.</div><div class="card-footer"><div class="card-price">₹30 – ₹60</div><div class="card-veg"></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- CUSTOM CAKES -->
+    <div class="custom-cake-section reveal">
+      <div class="ccs-inner">
+        <div class="ccs-text">
+          <div class="pill-tag" style="color:var(--choco-warm)">Special Order</div>
+          <h2>Design Your <em>Dream Cake</em></h2>
+          <p>We create fully customised cakes for birthdays, anniversaries, weddings, baby showers, and every occasion worth celebrating!</p>
+          <ul class="ccs-list">
+            <li>Any flavour, any size, any design</li>
+            <li>Fondant & fresh cream options</li>
+            <li>Photo cakes & theme cakes available</li>
+            <li>Advance booking recommended</li>
+            <li>Custom cakes from ₹400</li>
+          </ul>
+          <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+custom+cake." target="_blank" class="btn-wa" style="animation:none;display:inline-flex;">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.844L.057 23.888l6.194-1.623A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.008-1.369l-.36-.213-3.713.973.99-3.617-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
+            Order Custom Cake
+          </a>
+        </div>
+        <div style="text-align:center">
+          <canvas id="custom-cake-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /menu-wrapper -->
+
+  <!-- ORDER BAR -->
+  <div class="order-bar">
+    <div class="pill-tag" style="justify-content:center">Order Now</div>
+    <h2>Ready to <em>Order?</em></h2>
+    <p>Chat with us on WhatsApp and we'll prepare your order fresh!</p>
+    <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" class="wa-btn-lg">
+      <svg width="26" height="26" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.844L.057 23.888l6.194-1.623A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.008-1.369l-.36-.213-3.713.973.99-3.617-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
+      Order Fresh Cakes on WhatsApp
+    </a>
+  </div>
+
+  <!-- FOOTER MENU -->
+  <footer>
+    <div class="foot-shelf"><div class="shelf-scroll">🎂 &nbsp;🥐 &nbsp;🍰 &nbsp;🥖 &nbsp;🧁 &nbsp;🍩 &nbsp;☕ &nbsp;🥧 &nbsp;🍫 &nbsp;🧇 &nbsp;🎂 &nbsp;🥐 &nbsp;🍰 &nbsp;🥖 &nbsp;🧁 &nbsp;🍩 &nbsp;☕ &nbsp;🥧 &nbsp;🍫 &nbsp;🧇 &nbsp;🎂 &nbsp;🥐 &nbsp;🍰 &nbsp;🥖 &nbsp;🧁 &nbsp;🍩 &nbsp;☕ &nbsp;🥧 &nbsp;🍫 &nbsp;🧇</div></div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo">Bun<span>World</span></div>
+        <p>Malleshwaram's beloved vegetarian bakery. Freshly baked cakes, buns, pastries, and sandwiches served daily with love.</p>
+        <div class="foot-social">
+          <a href="#" class="fsoc">📘</a><a href="#" class="fsoc">📸</a>
+          <a href="https://wa.me/919591797002" target="_blank" class="fsoc">💬</a>
+          <a href="https://maps.google.com/?q=Bun+World+Malleshwaram" target="_blank" class="fsoc">📍</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <button onclick="showPage('home');window.scrollTo(0,0)">Home</button>
+        <button onclick="showPage('home');scrollToSection('about')">About</button>
+        <button onclick="showPage('menu');window.scrollTo(0,0)">Full Menu</button>
+        <button onclick="showPage('home');scrollToSection('reviews')">Reviews</button>
+        <button onclick="showPage('home');scrollToSection('location')">Location</button>
+      </div>
+      <div class="foot-col">
+        <h4>Address</h4>
+        <p>61, 8th Main Rd</p><p>Malleshwaram</p><p>Bengaluru 560055</p>
+        <a href="tel:09591797002" style="margin-top:.5rem">📞 09591797002</a>
+      </div>
+      <div class="foot-col">
+        <h4>Hours</h4>
+        <p>Monday – Sunday</p>
+        <p class="foot-open">● Open Until 9:00 PM</p>
+        <a href="https://wa.me/919591797002?text=Hello+Bun+World,+I+would+like+to+order+a+cake." target="_blank" style="margin-top:1rem;color:#4ade80;font-weight:700;">Order on WhatsApp →</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2025 Bun World, Malleshwaram, Bengaluru. Made with ❤️ and lots of flour.</div>
+  </footer>
+
+</div><!-- /page-menu -->
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ══════════════════════════════════════════
+// LOADER
+// ══════════════════════════════════════════
+(function(){
+  // Floating crumbs
+  const crumbWrap=document.getElementById('loaderCrumbs');
+  for(let i=0;i<18;i++){
+    const c=document.createElement('div');c.className='crumb';
+    const s=3+Math.random()*8;
+    c.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*30}%;--cd:${3+Math.random()*5}s;--cdl:${Math.random()*-6}s;`;
+    crumbWrap.appendChild(c);
+  }
+
+  // Status messages cycle
+  const statuses=['Preheating oven…','Mixing the batter…','Baking your treats…','Adding the frosting…','Almost ready!'];
+  const statusEl=document.getElementById('loaderStatus');
+  let si=0;
+  const statusTimer=setInterval(()=>{si=(si+1)%statuses.length;statusEl.textContent=statuses[si];},520);
+
+  // Hide loader after progress bar finishes (~2.5s)
+  function hideLoader(){
+    clearInterval(statusTimer);
+    statusEl.textContent='Ready to serve! 🎂';
+    const loader=document.getElementById('loader');
+    setTimeout(()=>{loader.classList.add('hide');},300);
+  }
+  window.addEventListener('load',()=>{setTimeout(hideLoader,2600);});
+  // Fallback
+  setTimeout(hideLoader,4000);
+})();
+
+// ── PAGE TRANSITION ──
+const ptEl=document.getElementById('page-transition');
+function runTransition(cb){
+  ptEl.classList.remove('slide-out');
+  ptEl.classList.add('slide-in');
+  setTimeout(()=>{cb();ptEl.classList.remove('slide-in');ptEl.classList.add('slide-out');setTimeout(()=>{ptEl.classList.remove('slide-out');},600);},480);
+}
+
+// ── CURSOR ──
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+setInterval(()=>{rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';},16);
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';ring.style.transform='translate(-50%,-50%) scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>50);});
+
+// ── MOBILE NAV ──
+function toggleNav(){document.getElementById('ham').classList.toggle('open');document.getElementById('mobileNav').classList.toggle('open');}
+function closeNav(){document.getElementById('ham').classList.remove('open');document.getElementById('mobileNav').classList.remove('open');}
+
+// ── PAGE SWITCHER ──
+let menuSceneInit=false;
+function showPage(name){
+  const currentActive=document.querySelector('.page.active');
+  const pg=document.getElementById('page-'+name);
+  if(currentActive===pg)return;
+  runTransition(()=>{
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    pg.classList.add('active');
+    window.scrollTo({top:0});
+  });
+  // Update nav active
+  document.querySelectorAll('.nav-link-btn').forEach(b=>b.classList.remove('nav-active'));
+  if(name==='menu'){
+    document.getElementById('nav-menu-btn').classList.add('nav-active');
+    if(!menuSceneInit){menuSceneInit=true;setTimeout(initMenuScenes,550);}
+  }
+  // Re-trigger reveals on the new page
+  setTimeout(()=>{
+    pg.querySelectorAll('.reveal').forEach(el=>{
+      const ro2=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.08});
+      ro2.observe(el);
+    });
+  },550);
+}
+
+// ── SCROLL TO SECTION ──
+function scrollToSection(id){
+  setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},600);}
+
+// ── SCROLL REVEAL ──
+const ro=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ── NAV SCROLL DETECT ──
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40);});
+
+// ── PARTICLES (home) ──
+const spEl=document.getElementById('sp-home');
+for(let i=0;i<28;i++){const p=document.createElement('div');p.className='sp';const s=4+Math.random()*10;p.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*20}%;width:${s}px;height:${s}px;--d:${4+Math.random()*7}s;--dl:${Math.random()*-8}s;--dx:${(Math.random()-.5)*100};`;spEl.appendChild(p);}
+
+// ── PARALLAX HERO ──
+window.addEventListener('scroll',()=>{
+  if(document.getElementById('page-home').classList.contains('active')){
+    const sy=scrollY;
+    if(sy<window.innerHeight){
+      const hc=document.querySelector('.hero-content');
+      if(hc)hc.style.transform=`translateY(${sy*.18}px)`;
+      document.querySelectorAll('.hf').forEach((el,i)=>{el.style.transform=`translateY(${sy*(0.08+i*.03)}px)`;});
+    }
+  }
+});
+
+// ── FILTER MENU ──
+function filterMenu(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-section').forEach(s=>{
+    s.style.display=(cat==='all'||s.dataset.cat===cat)?'block':'none';
+  });
+  if(cat!=='all'){const t=document.getElementById('sec-'+cat);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+
+// ══════════════════════════════════════════
+// THREE.JS SCENES
+// ══════════════════════════════════════════
+
+// ── HERO SCENE ──
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(55,2,.1,100);
+  camera.position.set(0,0,9);
+  scene.add(new THREE.AmbientLight(0xfdf6ed,.8));
+  const dl=new THREE.DirectionalLight(0xc47c3c,2);dl.position.set(5,5,5);scene.add(dl);
+  scene.add(new THREE.PointLight(0xf2a0b8,1.2,25)).position.set(-4,2,4);
+  const cg=new THREE.Group();
+  [[1.5,.7,0xc47c3c],[1.05,.6,0xf2a0b8],[.65,.55,0xd4a853]].forEach(([r,h,c],i)=>{
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),new THREE.MeshPhongMaterial({color:c,shininess:70}));
+    m.position.y=i*.65;cg.add(m);
+    const fr=new THREE.Mesh(new THREE.CylinderGeometry(r+.03,r+.03,.1,28),new THREE.MeshPhongMaterial({color:0xfdf6ed,shininess:100}));
+    fr.position.y=i*.65+h/2+.05;cg.add(fr);
+  });
+  const chTop=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),new THREE.MeshPhongMaterial({color:0xc0392b,shininess:220}));chTop.position.y=2.0;cg.add(chTop);
+  cg.position.set(2.5,-.8,0);scene.add(cg);
+  const buns=[];
+  [[-4,1.5,-1],[-5,-1,-2],[5,1.8,-2],[5.5,-1.5,-2],[-3,-2.5,0],[6,0,-3]].forEach(p=>{
+    const b=new THREE.Mesh(new THREE.SphereGeometry(.38,14,10),new THREE.MeshPhongMaterial({color:0xd4a853,shininess:30}));
+    b.scale.y=.65;b.position.set(...p);b.userData.fo=Math.random()*Math.PI*2;b.userData.fs=.5+Math.random()*.5;scene.add(b);buns.push(b);
+  });
+  const tor=[];
+  [[-5.5,.5,-2],[4.5,2.5,-2],[-4,-2,-1]].forEach(p=>{
+    const t=new THREE.Mesh(new THREE.TorusGeometry(.42,.14,8,22),new THREE.MeshPhongMaterial({color:0x7b3f1a,shininess:50}));
+    t.position.set(...p);t.userData.fo=Math.random()*Math.PI*2;scene.add(t);tor.push(t);
+  });
+  function resize(){const w=canvas.parentElement.clientWidth,h=canvas.parentElement.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize();window.addEventListener('resize',resize);
+  let t=0;
+  (function loop(){requestAnimationFrame(loop);t+=.008;
+  cg.rotation.y=t*.35;cg.position.y=-.8+Math.sin(t*.5)*.15;
+  buns.forEach(b=>{b.position.y+=Math.sin(t*b.userData.fs+b.userData.fo)*.007;b.rotation.y+=.012;});
+  tor.forEach(tr=>{tr.position.y+=Math.sin(t*.7+tr.userData.fo)*.006;tr.rotation.x+=.016;tr.rotation.z+=.009;});
+  renderer.render(scene,camera);})();
+})();
+
+// ── ABOUT SCENE ──
+(function(){
+  const canvas=document.getElementById('about-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(50,1.3,.1,100);camera.position.set(0,0,7);
+  scene.add(new THREE.AmbientLight(0xfdf6ed,1));
+  const dl=new THREE.DirectionalLight(0xc47c3c,2);dl.position.set(3,5,5);scene.add(dl);
+  const bg=new THREE.Group();
+  const bm=new THREE.Mesh(new THREE.SphereGeometry(1.1,18,14),new THREE.MeshPhongMaterial({color:0xd4a853,shininess:20}));
+  bm.scale.set(1.7,1,1.15);bg.add(bm);
+  for(let i=-2;i<=2;i++){const sl=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.04,8,1,false,0,Math.PI),new THREE.MeshPhongMaterial({color:0x7b3f1a}));sl.position.set(i*.37,.88,0);sl.rotation.x=Math.PI/2;bg.add(sl);}
+  bg.position.set(-1.2,0,0);scene.add(bg);
+  const ccg=new THREE.Group();
+  const cup=new THREE.Mesh(new THREE.CylinderGeometry(.45,.3,.55,14),new THREE.MeshPhongMaterial({color:0xf2a0b8}));cup.position.y=-.2;ccg.add(cup);
+  const fr=new THREE.Mesh(new THREE.SphereGeometry(.48,14,10),new THREE.MeshPhongMaterial({color:0xfdf6ed,shininess:90}));fr.position.y=.25;fr.scale.y=.8;ccg.add(fr);
+  const ch=new THREE.Mesh(new THREE.SphereGeometry(.11,10,10),new THREE.MeshPhongMaterial({color:0xc0392b,shininess:200}));ch.position.y=.62;ccg.add(ch);
+  ccg.position.set(1.6,-.2,0);scene.add(ccg);
+  const sp=[];
+  for(let i=0;i<18;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.06,6,6),new THREE.MeshBasicMaterial({color:[0xf2a0b8,0xc47c3c,0xd4a853][i%3]}));s.position.set((Math.random()-.5)*5,(Math.random()-.5)*4,(Math.random()-.5)*2);scene.add(s);sp.push(s);}
+  function resize(){const w=Math.min(canvas.parentElement.clientWidth,520),h=440;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize();window.addEventListener('resize',resize);
+  let t=0;
+  (function loop(){requestAnimationFrame(loop);t+=.01;bg.rotation.y=t*.5;bg.position.y=Math.sin(t*.7)*.2;ccg.rotation.y=-t*.3;ccg.position.y=-.2+Math.abs(Math.sin(t*1.1))*.3;sp.forEach((s,i)=>{s.position.y+=Math.sin(t+i)*.005;s.rotation.z+=.02;});renderer.render(scene,camera);})();
+})();
+
+// ── SHOWCASE SCENE ──
+(function(){
+  const canvas=document.getElementById('showcase-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0xfdf6ed,1);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xfdf6ed);
+  const camera=new THREE.PerspectiveCamera(48,2,.1,100);camera.position.set(0,2,13);camera.lookAt(0,0,0);
+  scene.add(new THREE.AmbientLight(0xfdf6ed,.8));
+  const wl=new THREE.DirectionalLight(0xc47c3c,2);wl.position.set(5,8,5);scene.add(wl);
+  const shm=new THREE.MeshPhongMaterial({color:0x7b3f1a,shininess:15});
+  const shelf=new THREE.Mesh(new THREE.BoxGeometry(18,.3,3),shm);shelf.position.y=-1.5;scene.add(shelf);
+  const bk=new THREE.Mesh(new THREE.BoxGeometry(18,6,.2),new THREE.MeshPhongMaterial({color:0x3d1f0f}));bk.position.set(0,1.5,-1.5);scene.add(bk);
+  function mkCake(x,cols,radii){const g=new THREE.Group();let y=-1.35;radii.forEach((r,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.6,24),new THREE.MeshPhongMaterial({color:cols[i%cols.length],shininess:60}));m.position.y=y+.3;g.add(m);const fr=new THREE.Mesh(new THREE.TorusGeometry(r,.07,6,24),new THREE.MeshPhongMaterial({color:0xfdf6ed}));fr.position.y=y+.6;fr.rotation.x=Math.PI/2;g.add(fr);y+=.65;});g.position.x=x;scene.add(g);return g;}
+  const c1=mkCake(-4,[0xc47c3c,0xf2a0b8],[1.1,.75]);
+  const c2=mkCake(0,[0x3d1f0f,0xd4a853,0xf2a0b8],[1.3,.9,.55]);
+  const c3=mkCake(4,[0x7b3f1a,0xf2a0b8],[1,.65]);
+  function mkBread(x,c){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.SphereGeometry(.6,16,12),new THREE.MeshPhongMaterial({color:c,shininess:12}));b.scale.set(1.8,1,1.2);b.position.y=-1.05;g.add(b);g.position.x=x;scene.add(g);return g;}
+  const b1=mkBread(-7,0xd4a853),b2=mkBread(7,0xc47c3c);
+  function mkCup(x,c){const g=new THREE.Group();const cup=new THREE.Mesh(new THREE.CylinderGeometry(.3,.2,.4,12),new THREE.MeshPhongMaterial({color:0xf2a0b8}));cup.position.y=-1.3;g.add(cup);const fr=new THREE.Mesh(new THREE.SphereGeometry(.32,12,10),new THREE.MeshPhongMaterial({color:c,shininess:80}));fr.position.y=-.95;fr.scale.y=.9;g.add(fr);g.position.x=x;scene.add(g);return g;}
+  const cups=[-6,-5,5,6].map((x,i)=>mkCup(x,[0xfdf6ed,0xf2a0b8,0xd4a853,0xc47c3c][i]));
+  const pg=new THREE.BufferGeometry();const pc=120;const pa=new Float32Array(pc*3);
+  for(let i=0;i<pc*3;i++)pa[i]=(Math.random()-.5)*18;pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xfdf6ed,size:.06,transparent:true,opacity:.5}));scene.add(pts);
+  function resize(){const w=Math.min(canvas.parentElement.clientWidth*.95,950),h=460;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize();window.addEventListener('resize',resize);
+  let t=0;
+  (function loop(){requestAnimationFrame(loop);t+=.008;
+  c1.rotation.y=t*.3;c2.rotation.y=t*.2;c3.rotation.y=t*.35;
+  c1.position.y=Math.sin(t*.5)*.05;c2.position.y=Math.sin(t*.4+1)*.07;c3.position.y=Math.sin(t*.6+2)*.05;
+  b1.position.x=-7+Math.sin(t*.3)*.3;b2.position.x=7+Math.sin(t*.3+Math.PI)*.3;
+  cups.forEach((c,i)=>{c.position.y=Math.abs(Math.sin(t*1.2+i))*.2;});
+  const pp=pts.geometry.attributes.position.array;for(let i=1;i<pc*3;i+=3){pp[i]+=.004;if(pp[i]>4)pp[i]=-3;}pts.geometry.attributes.position.needsUpdate=true;
+  renderer.render(scene,camera);})();
+})();
+
+// ── MENU SCENES (lazy loaded on first visit) ──
+function initMenuScenes(){
+  // Menu Hero
+  (function(){
+    const canvas=document.getElementById('menu-hero-canvas');
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(60,2,.1,100);camera.position.set(0,0,10);
+    scene.add(new THREE.AmbientLight(0xfdf6ed,.6));
+    const dl=new THREE.DirectionalLight(0xc47c3c,1.5);dl.position.set(4,6,5);scene.add(dl);
+    const items=[];
+    const geos=[new THREE.CylinderGeometry(.7,.7,.5,20),new THREE.TorusGeometry(.5,.2,8,20),new THREE.SphereGeometry(.5,12,10),new THREE.BoxGeometry(.8,.5,.8)];
+    const cols=[0xc47c3c,0xf2a0b8,0xd4a853,0xfdf6ed,0x7b3f1a];
+    for(let i=0;i<18;i++){
+      const m=new THREE.Mesh(geos[i%geos.length],new THREE.MeshPhongMaterial({color:cols[i%cols.length],shininess:50,transparent:true,opacity:.7}));
+      m.position.set((Math.random()-.5)*18,(Math.random()-.5)*8,(Math.random()-.5)*4-2);
+      m.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,0);
+      m.userData={fo:Math.random()*Math.PI*2,fs:.3+Math.random()*.5,rx:(.01+Math.random()*.02)*(Math.random()>.5?1:-1),ry:(.01+Math.random()*.02)*(Math.random()>.5?1:-1)};
+      scene.add(m);items.push(m);
+    }
+    function resize(){const w=canvas.parentElement.clientWidth,h=canvas.parentElement.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+    resize();window.addEventListener('resize',resize);
+    let t=0;
+    (function loop(){requestAnimationFrame(loop);t+=.007;items.forEach(m=>{m.position.y+=Math.sin(t*m.userData.fs+m.userData.fo)*.005;m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;});renderer.render(scene,camera);})();
+  })();
+
+  // Custom Cake
+  (function(){
+    const canvas=document.getElementById('custom-cake-canvas');
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(50,1.05,.1,100);camera.position.set(0,1,8);
+    scene.add(new THREE.AmbientLight(0xfdf6ed,.7));
+    const dl=new THREE.DirectionalLight(0xc47c3c,2);dl.position.set(4,6,5);scene.add(dl);
+    scene.add(new THREE.PointLight(0xf2a0b8,1,20)).position.set(-3,2,3);
+    const cg=new THREE.Group();
+    const tiers=[[1.6,.8,0xc47c3c],[1.1,.65,0xd4a853],[.75,.6,0xf2a0b8],[.45,.5,0xfdf6ed]];
+    let y=-1.6;
+    tiers.forEach(([r,h,c])=>{
+      const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),new THREE.MeshPhongMaterial({color:c,shininess:80}));
+      m.position.y=y+h/2;cg.add(m);
+      const fr=new THREE.Mesh(new THREE.TorusGeometry(r,.09,6,28),new THREE.MeshPhongMaterial({color:0xfdf6ed,shininess:120}));
+      fr.position.y=y+h;fr.rotation.x=Math.PI/2;cg.add(fr);
+      for(let i=0;i<8;i++){const ang=(i/8)*Math.PI*2;const dot=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshPhongMaterial({color:0xf2a0b8,shininess:200}));dot.position.set(Math.cos(ang)*r,y+h*.6,Math.sin(ang)*r);cg.add(dot);}
+      y+=h+.1;
+    });
+    for(let i=0;i<6;i++){const ang=(i/6)*Math.PI*2;const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.5,8),new THREE.MeshPhongMaterial({color:[0xf2a0b8,0xfdf6ed,0xc47c3c][i%3]}));c.position.set(Math.cos(ang)*.9,y-.9,Math.sin(ang)*.9);cg.add(c);}
+    const star=new THREE.Mesh(new THREE.SphereGeometry(.18,14,14),new THREE.MeshPhongMaterial({color:0xd4a853,shininess:250,emissive:0xd4a853,emissiveIntensity:.3}));star.position.y=y-.4;cg.add(star);
+    scene.add(cg);
+    const sp=[];
+    for(let i=0;i<20;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.06,6,6),new THREE.MeshBasicMaterial({color:[0xf2a0b8,0xc47c3c,0xd4a853][i%3]}));s.position.set((Math.random()-.5)*5,(Math.random()-.5)*5,(Math.random()-.5)*2);scene.add(s);sp.push(s);}
+    function resize(){const w=Math.min(canvas.parentElement.clientWidth,400),h=380;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+    resize();window.addEventListener('resize',resize);
+    let t=0;
+    (function loop(){requestAnimationFrame(loop);t+=.01;cg.rotation.y=t*.4;cg.position.y=Math.sin(t*.5)*.18;sp.forEach((s,i)=>{s.position.y+=Math.sin(t+i*.4)*.006;s.rotation.z+=.02;});renderer.render(scene,camera);})();
+  })();
+}
+</script>
+</body>
+</html>
